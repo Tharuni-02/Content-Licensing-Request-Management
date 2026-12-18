@@ -48,7 +48,7 @@ public without sharing class LuminaRights {
         ]);
         Set<Id> titles = new Set<Id>();
         for (Rights_Window__c w : byId.values()) titles.add(w.Media_Title__c);
-        // Serialize signatures even when two windows refer to the same film.
+        // Lock the title so two deals cannot claim the same rights at once.
         List<Media_Title__c> locked = [SELECT Id FROM Media_Title__c WHERE Id IN :titles FOR UPDATE];
         List<Licensing_Request__c> booked = [
             SELECT Rights_Window__r.Media_Title__c, Rights_Window__r.Channel__c,

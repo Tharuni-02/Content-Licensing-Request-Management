@@ -5,3 +5,6 @@
 *.log
 .results/
 Lumina-Licensing.zip
+verification/
+scripts/check.apex
+scripts/verify.apex

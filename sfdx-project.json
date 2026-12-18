@@ -1,1 +1,11 @@
-{"packageDirectories":[{"path":"force-app","default":true}],"name":"lumina-licensing","namespace":"","sourceApiVersion":"63.0"}
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    }
+  ],
+  "name": "content-licensing",
+  "namespace": "",
+  "sourceApiVersion": "63.0"
+}

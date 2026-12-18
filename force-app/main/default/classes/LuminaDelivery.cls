@@ -1,6 +1,6 @@
 @RestResource(urlMapping='/lumina/delivery/*')
 global with sharing class LuminaDelivery {
-    // A signed future licence must not release the asset early.
+    // Delivery starts on the effective date.
     @HttpGet
     global static Boolean canRelease() {
         String key = RestContext.request.requestURI.substringAfterLast('/');

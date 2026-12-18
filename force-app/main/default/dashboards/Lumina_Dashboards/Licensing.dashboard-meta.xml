@@ -44,7 +44,7 @@
     <dashboardType>LoggedInUser</dashboardType>
     <isGridLayout>true</isGridLayout>
     <textColor>#123452</textColor>
-    <title>Lumina licensing overview</title>
+    <title>Content Licensing Overview</title>
     <titleColor>#123452</titleColor>
     <titleSize>12</titleSize>
 </Dashboard>

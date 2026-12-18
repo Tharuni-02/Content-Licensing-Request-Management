@@ -4,7 +4,7 @@
     <category>other</category>
     <deployed>true</deployed>
     <description>Deal values, approval stages and licensing terms</description>
-    <label>Lumina licensing pipeline</label>
+    <label>Content Licensing Pipeline</label>
     <sections>
         <columns>
             <checkedByDefault>true</checkedByDefault>

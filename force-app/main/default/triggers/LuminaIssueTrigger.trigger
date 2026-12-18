@@ -1,4 +1,4 @@
-// Only send an identifier. A delivery system must check current rights before release.
+// Send the agreement ID so delivery can check current rights.
 trigger LuminaIssueTrigger on License_Agreement__c (after insert) {
     List<Lumina_Issued__e> notices = new List<Lumina_Issued__e>();
     for (License_Agreement__c a : Trigger.new) {
