@@ -75,6 +75,48 @@ private class LuminaTest {
         System.assert(!Database.update(rows[0],false).isSuccess());
     }
 
+    @IsTest static void nonExclusiveDealsCanOverlap() {
+        Licensing_Request__c first = LuminaTestData.draft();
+        first.Exclusive__c = false;
+        Licensing_Request__c second = first.clone();
+        insert new List<Licensing_Request__c>{first,second};
+        LuminaTestData.decide(first.Id,'Approve');
+        LuminaDeskController.advance(first.Id,'Sign','SHARED-01',Date.today());
+        LuminaTestData.decide(second.Id,'Approve');
+        LuminaDeskController.advance(second.Id,'Sign','SHARED-02',Date.today());
+        System.assertEquals(2,[SELECT COUNT() FROM License_Agreement__c]);
+    }
+
+    @IsTest static void exclusiveRightsMustBeGranted() {
+        Licensing_Request__c r = LuminaTestData.draft();
+        update new Rights_Window__c(Id=r.Rights_Window__c,Exclusive_Allowed__c=false);
+        insert r;
+        r.Stage__c='Rights Cleared';
+        Database.SaveResult result = Database.update(r,false);
+        System.assert(!result.isSuccess());
+        System.assert(result.getErrors()[0].getMessage().contains('source rights'));
+    }
+
+    @IsTest static void billingRoundsUp() {
+        Licensing_Request__c r = LuminaTestData.draft();
+        r.End_Date__c = r.Start_Date__c.addDays(30);
+        insert r;
+        Licensing_Request__c quote = [SELECT List_Fee__c,Discount__c FROM Licensing_Request__c WHERE Id=:r.Id];
+        System.assertEquals(4000,quote.List_Fee__c);
+        System.assertEquals(55,quote.Discount__c);
+    }
+
+    @IsTest static void withdrawnRequestStaysClosed() {
+        Licensing_Request__c r = LuminaTestData.draft();
+        insert r;
+        r.Stage__c='Cancelled';
+        r.Review_Notes__c='Release postponed';
+        update r;
+        System.assertEquals(1,[SELECT COUNT() FROM Task WHERE WhatId=:r.Id AND IsClosed=true]);
+        r.Stage__c='Draft';
+        System.assert(!Database.update(r,false).isSuccess());
+    }
+
     @IsTest static void nightly() {
         Test.startTest();
         LuminaExpiry job = new LuminaExpiry();
@@ -115,4 +157,3 @@ private class LuminaTest {
         }
     }
 }
-

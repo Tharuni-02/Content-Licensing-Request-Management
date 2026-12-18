@@ -2,7 +2,7 @@
     <div class="desk">
         <header><div><small>LUMINA MEDIA NETWORKS</small><h1>Licensing desk</h1>
             <p>{pending} awaiting pricing approval &nbsp; / &nbsp; {ready} ready to sign</p></div>
-            <lightning-button variant="brand" label="New request" onclick={create}></lightning-button>
+            <lightning-button lwc:if={canCreate} variant="brand" label="New request" onclick={create}></lightning-button>
         </header>
         <div class="tools">
             <lightning-input type="search" variant="label-hidden" label="Search recent requests" placeholder="Find a title, client, market or stage" onchange={search}></lightning-input>
@@ -19,10 +19,17 @@
                     <td><lightning-formatted-number value={r.Proposed_Fee__c} format-style="currency"></lightning-formatted-number><br/>
                     <lightning-formatted-number value={r.List_Fee__c} format-style="currency"></lightning-formatted-number></td>
                     <td><span>{r.Stage__c}</span></td><td>
-                    <lightning-button lwc:if={r.action} data-id={r.Id} label={r.action} onclick={act} disabled={busy}></lightning-button>
-                    <template lwc:elseif={r.pending}><lightning-button lwc:if={reviewer.data} data-id={r.Id} label="Review" onclick={openReview}></lightning-button><a lwc:else href={r.url}>View request</a></template>
+                    <template lwc:if={r.pending}>
+                        <lightning-button lwc:if={reviewer.data} data-id={r.Id} label="Review" onclick={openReview}></lightning-button>
+                        <a lwc:else href={r.url}>View request</a>
+                    </template>
+                    <template lwc:elseif={canEdit}>
+                        <lightning-button lwc:if={r.action} data-id={r.Id} label={r.action} onclick={act} disabled={busy}></lightning-button>
+                        <a lwc:else href={r.url}>View request</a>
+                        <lightning-button lwc:if={r.draft} class="slds-m-left_small" data-id={r.Id} label="Withdraw" onclick={withdraw}></lightning-button>
+                    </template>
                     <a lwc:else href={r.url}>View request</a>
-                    <lightning-button lwc:if={r.draft} class="slds-m-left_small" data-id={r.Id} label="Withdraw" onclick={withdraw}></lightning-button></td>
+                    </td>
                 </tr></template></tbody>
             </table>
         </div>
@@ -59,4 +66,3 @@
         </section><div class="slds-backdrop slds-backdrop_open"></div>
     </template>
 </template>
-

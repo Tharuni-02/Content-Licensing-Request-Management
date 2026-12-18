@@ -1,4 +1,6 @@
 import { LightningElement, wire } from 'lwc';
+import { getObjectInfo } from 'lightning/uiObjectInfoApi';
+import requestObject from '@salesforce/schema/Licensing_Request__c';
 import { NavigationMixin } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { refreshApex } from '@salesforce/apex';
@@ -8,6 +10,9 @@ import recent from '@salesforce/apex/LuminaDeskController.recent';
 import advance from '@salesforce/apex/LuminaDeskController.advance';
 
 export default class LuminaDesk extends NavigationMixin(LightningElement) {
+    @wire(getObjectInfo, { objectApiName: requestObject }) requestInfo;
+    get canCreate() { return this.requestInfo.data?.createable; }
+    get canEdit() { return this.requestInfo.data?.updateable; }
     rows = [];
     busy = true;
     error;
@@ -87,5 +92,3 @@ export default class LuminaDesk extends NavigationMixin(LightningElement) {
         } finally { this.busy = false; }
     }
 }
-
-

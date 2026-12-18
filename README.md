@@ -1,6 +1,8 @@
-# Lumina Media Networks
+# Content Licensing Request Management
 
-Open **Lumina Licensing** in the Salesforce App Launcher and select **Licensing Desk**. The desk shows up to 100 recently modified requests visible to the current user. Open the record number to inspect the full deal. Use the object tabs for older records.
+Lumina Media Networks uses this Salesforce app to check distribution rights, approve offers and track signed agreements.
+
+Open **Content Licensing** in the Salesforce App Launcher and select **Licensing Desk**. The desk shows up to 100 recently modified requests visible to the current user. Open the record number to inspect the full deal. Use the object tabs for older records.
 
 ## Walk through a deal
 
@@ -30,4 +32,3 @@ Use Salesforce CLI and a separate authorized alias. Review existing metadata nam
 5. Run scripts/schedule.apex once after deploying Apex, then scripts/check.apex to inspect the result. To run each script use sf apex run --target-org YOUR_ALIAS --file scripts/NAME.apex.
 
 Salesforce can block changes to a class with a pending scheduled job. For incremental releases deploy only changed files. Keep org credentials, session links and local CLI state out of Git.
-

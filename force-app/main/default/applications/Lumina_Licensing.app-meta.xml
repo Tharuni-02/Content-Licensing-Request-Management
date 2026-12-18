@@ -7,7 +7,7 @@
     <formFactors>Large</formFactors>
     <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
-    <label>Lumina Licensing</label>
+    <label>Content Licensing</label>
     <navType>Standard</navType>
     <tabs>Lumina_Desk</tabs>
     <tabs>Licensing_Request__c</tabs>
