@@ -23,10 +23,11 @@ Open **Lumina Licensing** in the Salesforce App Launcher and select **Licensing 
 
 Use Salesforce CLI and a separate authorized alias. Review existing metadata names, available licenses, approval queues and organization settings before deployment. Deploy the matching rule before its duplicate rule. Run the scripts only in a development org.
 
-1. Deploy the objects and matching rule first, then deploy force-app with the newly added duplicate rule after matching activation. If the approval process is new, deploy the pricing queue and workflow with it.
+1. Run sf project deploy start --manifest manifest/core.xml --target-org YOUR_ALIAS --wait 15. After the matching rule activates, run sf project deploy start --source-dir force-app/main/default/duplicateRules --target-org YOUR_ALIAS --wait 15.
 2. Run scripts/admin.apex as the development administrator. scripts/users.apex creates three dedicated test users and consumes one Salesforce and two Platform licenses. The scripts use the standard English profile names.
 3. Run scripts/catalogue.apex followed by scripts/deals.apex and scripts/route.apex to create the fictional pipeline and route demo work.
 4. Run sf apex run test --class-names LuminaTest --code-coverage --result-format human --wait 15 --target-org YOUR_ALIAS.
 5. Run scripts/schedule.apex once after deploying Apex, then scripts/check.apex to inspect the result. To run each script use sf apex run --target-org YOUR_ALIAS --file scripts/NAME.apex.
 
 Salesforce can block changes to a class with a pending scheduled job. For incremental releases deploy only changed files. Keep org credentials, session links and local CLI state out of Git.
+
