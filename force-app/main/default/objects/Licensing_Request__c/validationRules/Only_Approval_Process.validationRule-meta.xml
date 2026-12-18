@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Only_Approval_Process</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISCHANGED(Stage__c), OR(ISPICKVAL(Stage__c,"Pending Approval"), ISPICKVAL(Stage__c,"Approved"), ISPICKVAL(Stage__c,"Rejected"), ISPICKVAL(PRIORVALUE(Stage__c),"Pending Approval")))</errorConditionFormula>
+    <errorMessage>Use Submit for Approval and the pricing queue for approval decisions.</errorMessage>
+</ValidationRule>

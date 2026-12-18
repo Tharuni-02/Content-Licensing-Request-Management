@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Lumina_Request</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>true</enableActivities>
+    <enableHistory>true</enableHistory>
+    <enableReports>true</enableReports>
+    <label>Licensing Request</label>
+    <nameField>
+        <displayFormat>LR-{00000}</displayFormat>
+        <label>Licensing Request Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Licensing Requests</pluralLabel>
+    <sharingModel>Private</sharingModel>
+</CustomObject>

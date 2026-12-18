@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rights_Window__c</fullName>
+    <inlineHelpText>Choose the source rights for the requested title, territory and channel.</inlineHelpText>
+    <label>Rights Window</label>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <referenceTo>Rights_Window__c</referenceTo>
+    <relationshipLabel>Licensing Requests</relationshipLabel>
+    <relationshipName>Licensing_Requests</relationshipName>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

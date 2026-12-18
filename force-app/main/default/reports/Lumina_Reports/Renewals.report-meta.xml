@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Licensing_Request__c$Name</field>
+    </columns>
+    <columns>
+        <field>Licensing_Request__c$Licensee__c</field>
+    </columns>
+    <columns>
+        <field>Licensing_Request__c$Stage__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Licensing_Request__c$Proposed_Fee__c</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>Licensing_Request__c$Stage__c</column>
+            <operator>equals</operator>
+            <value>Signed</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Month</dateGranularity>
+        <field>Licensing_Request__c$End_Date__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Contracts by expiry month</name>
+    <reportType>Lumina_Deals__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Licensing_Request__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Request_Key__c</fullName>
+    <inlineHelpText>Unique external reference for repeat imports. Leave blank for manual entry.</inlineHelpText>
+    <label>Request Key</label>
+    <externalId>true</externalId>
+    <length>100</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

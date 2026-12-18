@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <decisions>
+        <name>Past_due</name>
+        <label>Past due?</label>
+        <locationX>100</locationX>
+        <locationY>110</locationY>
+        <defaultConnectorLabel>On time</defaultConnectorLabel>
+        <rules>
+            <name>Late</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Due_Date__c</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>$Flow.CurrentDate</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Raise_priority</targetReference>
+            </connector>
+            <label>Late</label>
+        </rules>
+    </decisions>
+    <interviewLabel>Lumina overdue review {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lumina overdue review</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Raise_priority</name>
+        <label>Raise priority of open rights checks</label>
+        <locationX>100</locationX>
+        <locationY>240</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WhatId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Subject</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Check source rights and pricing</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>High</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Past_due</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Stage__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </filters>
+        <object>Licensing_Request__c</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-12-19</startDate>
+            <startTime>03:30:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

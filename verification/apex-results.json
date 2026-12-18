@@ -1,0 +1,99 @@
+{
+  "summary": {
+    "outcome": "Passed",
+    "testsRan": 6,
+    "passing": 6,
+    "failing": 0,
+    "testRunId": "707g700001LCZlo",
+    "testRunCoverage": "97%",
+    "testStartTime": "2026-12-18T15:21:03Z"
+  },
+  "tests": [
+    {
+      "MethodName": "bulkReview",
+      "Outcome": "Pass",
+      "RunTime": 6515
+    },
+    {
+      "MethodName": "licensingPersonas",
+      "Outcome": "Pass",
+      "RunTime": 515
+    },
+    {
+      "MethodName": "nightly",
+      "Outcome": "Pass",
+      "RunTime": 199
+    },
+    {
+      "MethodName": "rejectionAndInvalidTerms",
+      "Outcome": "Pass",
+      "RunTime": 1589
+    },
+    {
+      "MethodName": "restrictedUser",
+      "Outcome": "Pass",
+      "RunTime": 784
+    },
+    {
+      "MethodName": "signedDeal",
+      "Outcome": "Pass",
+      "RunTime": 2270
+    }
+  ],
+  "projectCoverage": [
+    {
+      "name": "LuminaRights",
+      "totalLines": 72,
+      "totalCovered": 69,
+      "coveredPercent": 96
+    },
+    {
+      "name": "LuminaWindowTrigger",
+      "totalLines": 6,
+      "totalCovered": 6,
+      "coveredPercent": 100
+    },
+    {
+      "name": "LuminaRequestTrigger",
+      "totalLines": 6,
+      "totalCovered": 6,
+      "coveredPercent": 100
+    },
+    {
+      "name": "LuminaAgreementTrigger",
+      "totalLines": 10,
+      "totalCovered": 10,
+      "coveredPercent": 100
+    },
+    {
+      "name": "LuminaDeskController",
+      "totalLines": 45,
+      "totalCovered": 43,
+      "coveredPercent": 96
+    },
+    {
+      "name": "LuminaRenewal",
+      "totalLines": 14,
+      "totalCovered": 14,
+      "coveredPercent": 100
+    },
+    {
+      "name": "LuminaExpiry",
+      "totalLines": 10,
+      "totalCovered": 10,
+      "coveredPercent": 100
+    },
+    {
+      "name": "LuminaDelivery",
+      "totalLines": 15,
+      "totalCovered": 15,
+      "coveredPercent": 100
+    },
+    {
+      "name": "LuminaIssueTrigger",
+      "totalLines": 6,
+      "totalCovered": 6,
+      "coveredPercent": 100
+    }
+  ]
+}

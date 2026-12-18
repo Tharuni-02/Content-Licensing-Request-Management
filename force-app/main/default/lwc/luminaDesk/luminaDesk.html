@@ -1,0 +1,62 @@
+<template>
+    <div class="desk">
+        <header><div><small>LUMINA MEDIA NETWORKS</small><h1>Licensing desk</h1>
+            <p>{pending} awaiting pricing approval &nbsp; / &nbsp; {ready} ready to sign</p></div>
+            <lightning-button variant="brand" label="New request" onclick={create}></lightning-button>
+        </header>
+        <div class="tools">
+            <lightning-input type="search" variant="label-hidden" label="Search recent requests" placeholder="Find a title, client, market or stage" onchange={search}></lightning-input>
+            <lightning-button-icon icon-name="utility:refresh" alternative-text="Refresh" onclick={refresh}></lightning-button-icon>
+        </div>
+        <template lwc:if={busy}><lightning-spinner alternative-text="Updating requests"></lightning-spinner></template>
+        <p lwc:if={error} class="slds-text-color_error slds-p-around_medium">{error}</p>
+        <div lwc:elseif={filtered.length} class="slds-scrollable_x">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead><tr><th>Request</th><th>Title / rights</th><th>Client</th><th>Term</th><th>Offer / list</th><th>Stage</th><th>Next step</th></tr></thead>
+                <tbody><template for:each={filtered} for:item="r"><tr key={r.Id}>
+                    <td><a href={r.url}>{r.Name}</a></td><td><strong>{r.title}</strong><br/>{r.market}</td>
+                    <td>{r.client}</td><td>{r.Start_Date__c}<br/>{r.End_Date__c}</td>
+                    <td><lightning-formatted-number value={r.Proposed_Fee__c} format-style="currency"></lightning-formatted-number><br/>
+                    <lightning-formatted-number value={r.List_Fee__c} format-style="currency"></lightning-formatted-number></td>
+                    <td><span>{r.Stage__c}</span></td><td>
+                    <lightning-button lwc:if={r.action} data-id={r.Id} label={r.action} onclick={act} disabled={busy}></lightning-button>
+                    <template lwc:elseif={r.pending}><lightning-button lwc:if={reviewer.data} data-id={r.Id} label="Review" onclick={openReview}></lightning-button><a lwc:else href={r.url}>View request</a></template>
+                    <a lwc:else href={r.url}>View request</a>
+                    <lightning-button lwc:if={r.draft} class="slds-m-left_small" data-id={r.Id} label="Withdraw" onclick={withdraw}></lightning-button></td>
+                </tr></template></tbody>
+            </table>
+        </div>
+        <p lwc:else class="slds-p-around_large">No matching requests. Clear the search or create a request.</p>
+        <footer>Latest 100 requests &nbsp; / &nbsp; Open a request to check its terms before review.</footer>
+    </div>
+    <template lwc:if={reviewing}>
+        <section role="dialog" aria-modal="true" aria-label="Pricing decision" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container"><div class="slds-modal__content slds-p-around_large">
+                <h2 class="slds-text-heading_medium">Pricing decision</h2>
+                <lightning-textarea required label="Reason for decision"></lightning-textarea>
+            </div><div class="slds-modal__footer">
+                <lightning-button label="Cancel" onclick={close}></lightning-button>
+                <lightning-button class="slds-m-left_small" label="Reject" onclick={decide} disabled={busy}></lightning-button>
+                <lightning-button class="slds-m-left_small" variant="brand" label="Approve" onclick={decide} disabled={busy}></lightning-button>
+            </div></div>
+        </section><div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <template lwc:if={withdrawing}>
+        <section role="dialog" aria-modal="true" aria-label="Withdraw request" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container"><div class="slds-modal__content slds-p-around_large">
+                <lightning-flow flow-api-name="Lumina_Withdraw" flow-input-variables={flowInputs} onstatuschange={flowStatus}></lightning-flow>
+            </div><div class="slds-modal__footer"><lightning-button label="Close" onclick={close}></lightning-button></div></div>
+        </section><div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <template lwc:if={signing}>
+        <section role="dialog" aria-modal="true" aria-label="Record signature" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container"><div class="slds-modal__content slds-p-around_large">
+                <h2 class="slds-text-heading_medium">Record a signed agreement</h2>
+                <lightning-input class="signature" label="Signed contract reference" required maxlength="100"></lightning-input>
+                <lightning-input class="signature" type="date" label="Signature date" required></lightning-input>
+            </div><div class="slds-modal__footer"><lightning-button label="Cancel" onclick={close}></lightning-button>
+            <lightning-button class="slds-m-left_small" label="Issue agreement" variant="brand" onclick={sign} disabled={busy}></lightning-button></div></div>
+        </section><div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>
+

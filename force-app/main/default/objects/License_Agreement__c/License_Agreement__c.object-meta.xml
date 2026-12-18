@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>true</enableActivities>
+    <enableHistory>true</enableHistory>
+    <enableReports>true</enableReports>
+    <label>License Agreement</label>
+    <nameField>
+        <displayFormat>LA-{00000}</displayFormat>
+        <label>License Agreement Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>License Agreements</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+</CustomObject>

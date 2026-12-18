@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <interviewLabel>Withdraw licensing request {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Withdraw licensing request</label>
+    <processType>Flow</processType>
+    <recordUpdates>
+        <name>Withdraw</name>
+        <label>Withdraw</label>
+        <locationX>170</locationX>
+        <locationY>220</locationY>
+        <connector>
+            <targetReference>Done</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Problem</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Review_Notes__c</field>
+            <value>
+                <elementReference>Reason</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Stage__c</field>
+            <value>
+                <stringValue>Cancelled</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Licensing_Request__c</object>
+    </recordUpdates>
+    <screens>
+        <name>Confirm_withdrawal</name>
+        <label>Confirm withdrawal</label>
+        <locationX>170</locationX>
+        <locationY>220</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Withdraw</targetReference>
+        </connector>
+        <fields>
+            <name>Reason</name>
+            <dataType>String</dataType>
+            <fieldText>Why is the client withdrawing this request? (100 characters maximum)</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <validationRule>
+                <errorMessage>Use 100 characters or fewer.</errorMessage>
+                <formulaExpression>LEN({!Reason}) &lt;= 100</formulaExpression>
+            </validationRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Done</name>
+        <label>Done</label>
+        <locationX>170</locationX>
+        <locationY>220</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Message0</name>
+            <fieldText>Request withdrawn. Refresh to see the new stage.</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Problem</name>
+        <label>Problem</label>
+        <locationX>170</locationX>
+        <locationY>220</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Message1</name>
+            <fieldText>Unable to withdraw. Recall pending approvals first. Signed agreements cannot be withdrawn.</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Confirm_withdrawal</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

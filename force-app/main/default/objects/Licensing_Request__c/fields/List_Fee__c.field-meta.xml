@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>List_Fee__c</fullName>
+    <label>List Fee</label>
+    <formula>CEILING((End_Date__c - Start_Date__c + 1) / 30) * Rights_Window__r.Media_Title__r.Monthly_Rate__c * IF(Exclusive__c, 2, 1)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <scale>2</scale>
+    <type>Currency</type>
+</CustomField>

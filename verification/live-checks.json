@@ -1,0 +1,30 @@
+{
+  "verifiedOn": "2026-12-18",
+  "alias": "LuminaDev",
+  "script": "scripts/verify.apex",
+  "reportGroups": {
+    "Client offers by stage": 3,
+    "Deal value by stage": 6,
+    "Contracts by expiry month": 2
+  },
+  "visibleDemoRequests": {
+    "Administrator": 9,
+    "Coordinator": 2,
+    "Pricing": 3,
+    "Rights": 2
+  },
+  "sampleData": {
+    "titles": 3,
+    "windows": 6,
+    "clients": 3,
+    "requests": 9,
+    "signedAgreements": 2,
+    "renewalTasks": 1,
+    "secondRunNewWindows": 0,
+    "secondRunNewClients": 0,
+    "secondRunNewRequests": 0
+  },
+  "nightlyJob": "WAITING",
+  "firstBatchErrors": 0,
+  "firstRenewalJobErrors": 0
+}

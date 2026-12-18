@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Licensing_Request__c</fullName>
+    <label>Licensing Request</label>
+    <referenceTo>Licensing_Request__c</referenceTo>
+    <relationshipLabel>License Agreements</relationshipLabel>
+    <relationshipName>License_Agreements</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

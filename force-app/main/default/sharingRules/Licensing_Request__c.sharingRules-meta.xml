@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Licensing_Review</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Licensing Review</label>
+        <sharedTo>
+            <group>Lumina_Reviewers</group>
+        </sharedTo>
+        <sharedFrom>
+            <role>Licensing_Coordinator</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Rights_Review</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Rights Review</label>
+        <sharedTo>
+            <role>Licensing_Rights</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Licensing_Coordinator</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>true</enableActivities>
+    <enableHistory>true</enableHistory>
+    <enableReports>true</enableReports>
+    <label>Media Title</label>
+    <nameField>
+        <label>Media Title Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Media Titles</pluralLabel>
+    <sharingModel>Read</sharingModel>
+</CustomObject>

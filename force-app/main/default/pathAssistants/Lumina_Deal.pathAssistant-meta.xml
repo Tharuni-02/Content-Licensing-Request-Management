@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Licensing_Request__c</entityName>
+    <fieldName>Stage__c</fieldName>
+    <masterLabel>Licensing journey</masterLabel>
+    <pathAssistantSteps>
+        <info>Confirm the client, channel, territory and dates. Use Check rights on the desk.</info>
+        <picklistValueName>Draft</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>Compare the list fee with the client offer. Submit for approval on the desk.</info>
+        <picklistValueName>Rights Cleared</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>Wait for the pricing queue. Recall before changing terms.</info>
+        <picklistValueName>Pending Approval</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>Record the signed reference and date in the desk.</info>
+        <picklistValueName>Approved</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>Read the pricing comments and revise the proposal.</info>
+        <picklistValueName>Rejected</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>Track the agreement and renewal task.</info>
+        <picklistValueName>Signed</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>Start a separate request for the next term.</info>
+        <picklistValueName>Expired</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>Keep the withdrawal reason for audit.</info>
+        <picklistValueName>Cancelled</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

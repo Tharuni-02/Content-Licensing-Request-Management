@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Term</fullName>
+    <active>true</active>
+    <errorConditionFormula>Valid_To__c &lt; Valid_From__c</errorConditionFormula>
+    <errorMessage>Rights must end on or after the first day.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Contract__c</fullName>
+    <inlineHelpText>Reference on the rights grant from the original distributor.</inlineHelpText>
+    <label>Source Contract</label>
+    <length>100</length>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+</CustomField>
